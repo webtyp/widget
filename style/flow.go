@@ -143,6 +143,20 @@ func ScrollRow(gap Space) Option {
 	}
 }
 
+// PagesInView makes each child of a ScrollRow take 1/n of the visible strip, minus the gaps: n whole pages on screen
+// and the next one a swipe away (two floor plans side by side on a desktop, one on a phone with On(css.Mobile, …)).
+// Without it a ScrollRow child keeps its content width.
+//
+//	s.Part(PartSlider, style.ScrollRow(style.Space4), style.PagesInView(2)).
+//		On(css.Mobile, PartSlider, style.ScrollRow(style.Space4), style.PagesInView(1))
+func PagesInView(n int) Option {
+	return func(r *rule) {
+		if n > 0 {
+			r.pagesInView = n
+		}
+	}
+}
+
 // MediaBox defines a box of fixed aspect ratio.
 func MediaBox(a Aspect) Option {
 	return func(r *rule) {

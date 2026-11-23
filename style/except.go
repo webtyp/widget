@@ -9,6 +9,17 @@ func Fill() Option {
 	}
 }
 
+// FillAndGrow is at least as tall as its parent and grows with its content: it never ends short of the parent and
+// its content never escapes it. Use it for the box a shell puts a page in, inside a parent that scrolls (Scroll());
+// Fill() is exactly the parent's height, so taller content would spill out of it.
+//
+//	Part("screen", style.Stack(style.SpaceNone), style.FillAndGrow())
+func FillAndGrow() Option {
+	return func(r *rule) {
+		r.fillAndGrow = true
+	}
+}
+
 // Scroll overflows internally instead of growing. Implies Fill().
 func Scroll() Option {
 	return func(r *rule) {
@@ -305,5 +316,21 @@ func EdgeToEdge() Option {
 func HideOverflow() Option {
 	return func(r *rule) {
 		r.hideOverflow = true
+	}
+}
+
+// SkipOffscreen lets the browser skip layout and paint for an element while it
+// sits outside the viewport (content-visibility: auto), reserving one control
+// height on the block axis until its real height is measured and remembered
+// (contain-intrinsic-block-size: auto var(--control-height, ...)).
+//
+// Use it on framework containers — a floor card, a list row, a page section —
+// never on a whole screen. Do not place it on an ancestor of a Flyout, a
+// Backdrop(Viewport), or an OnEdge overhang: content-visibility: auto enables
+// layout and paint containment, which clips overhanging children and traps
+// fixed-position backdrops inside the box.
+func SkipOffscreen() Option {
+	return func(r *rule) {
+		r.skipOffscreen = true
 	}
 }

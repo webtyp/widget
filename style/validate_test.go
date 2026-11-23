@@ -21,6 +21,7 @@ func TestPrimitiveOnlyPartIsNotEmpty(t *testing.T) {
 		decl string
 	}{
 		{"Fill", style.Fill(), "flex-grow: 1;"},
+		{"FillAndGrow", style.FillAndGrow(), "flex: 1 0 auto;"},
 		{"Scroll", style.Scroll(), "overflow-y: auto;"},
 		{"KeepSize", style.KeepSize(), "flex-shrink: 0;"},
 		{"EdgeToEdge", style.EdgeToEdge(), "margin: 0;"},

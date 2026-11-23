@@ -47,6 +47,9 @@ func (r rule) Decls(layer widget.Layer) []string {
 			}
 		case flowScrollRow:
 			decls = append(decls, "--gap: "+spaceVar(r.flowGap)+";")
+			if r.pagesInView > 0 {
+				decls = append(decls, "--page: calc((100% - "+fmt.Sprint(r.pagesInView-1)+" * var(--gap)) / "+fmt.Sprint(r.pagesInView)+");")
+			}
 		case flowMediaBox:
 			decls = append(decls, "--ratio: "+aspectValue(r.flowAspect)+";")
 		case flowSidebar:
@@ -187,10 +190,18 @@ func (r rule) Decls(layer widget.Layer) []string {
 	return decls
 }
 
+// fillAndGrowDecls grow into the parent's free height and never shrink below the content: inside a flex column of
+// definite height the result is max(parent, content), and it is definite, so a child's height: 100% resolves
+// against it (CSS Flexbox §9.8).
+var fillAndGrowDecls = []string{"flex: 1 0 auto;"}
+
 func primitiveDecls(r rule) []string {
 	var decls []string
 	if r.fill || r.scroll {
 		decls = append(decls, "height: 100%;", "min-height: 0;", "flex-grow: 1;")
+	}
+	if r.fillAndGrow {
+		decls = append(decls, fillAndGrowDecls...)
 	}
 	if r.scroll {
 		decls = append(decls, "overflow-y: auto;")
@@ -218,6 +229,9 @@ func primitiveDecls(r rule) []string {
 	if r.hideOverflow {
 		decls = append(decls, "overflow: hidden;")
 	}
+	if r.skipOffscreen {
+		decls = append(decls, skipOffscreenDecls()...)
+	}
 	if r.hasDivider {
 		decls = append(decls, dividerDecls(r.dividerSide)...)
 	}
@@ -234,6 +248,13 @@ func primitiveDecls(r rule) []string {
 // emitted nothing at all on a base Part rule — the option validated, compiled,
 // and produced no CSS. Both callers read these functions now, so a change to
 // the hairline lands on every path or on none.
+func skipOffscreenDecls() []string {
+	return []string{
+		"content-visibility: auto;",
+		"contain-intrinsic-block-size: auto " + css.ControlHeight.Var() + ";",
+	}
+}
+
 func dividerDecls(side Side) []string {
 	prop := "border-inline-end"
 	if side == SideStart {
@@ -267,7 +288,7 @@ func (r rule) emitsNothing(layer widget.Layer) bool {
 	if len(r.Decls(layer)) > 0 {
 		return false
 	}
-	return !r.hasFlow && !r.fill && !r.grow && !r.oneLine && !r.spanFull && !r.pushEnd && !r.scroll && !r.keepSize && !r.edgeToEdge && !r.hideOverflow && !r.hasIcon && !r.controlBox && !r.controlBoxCompact && !r.hitArea && !r.iconCap && !r.iconCapCompact && !r.logoBox && !r.chipBox && !r.buttonBox && !r.visuallyHidden && !r.hasGlyph && !r.hasPadEdge && !r.hasChipSeat && !r.hasPadInline && !r.startContent && !r.shown && !r.hasRotate && !r.hasWave && !r.hasPulse && !r.hasPivot && !r.hasCapped && !r.hasDivider && !r.hasDividerBelow && !r.hasDividerBetween && !r.hasFloatMiddle && !r.hasPicker && !r.hasBlink && !r.hasBreathe && !r.hasFrame
+	return !r.hasFlow && !r.fill && !r.fillAndGrow && !r.grow && !r.oneLine && !r.spanFull && !r.pushEnd && !r.scroll && !r.keepSize && !r.edgeToEdge && !r.hideOverflow && !r.skipOffscreen && !r.hasIcon && !r.controlBox && !r.controlBoxCompact && !r.hitArea && !r.iconCap && !r.iconCapCompact && !r.logoBox && !r.chipBox && !r.buttonBox && !r.visuallyHidden && !r.hasGlyph && !r.hasPadEdge && !r.hasChipSeat && !r.hasPadInline && !r.startContent && !r.shown && !r.hasRotate && !r.hasWave && !r.hasPulse && !r.hasPivot && !r.hasCapped && !r.hasDivider && !r.hasDividerBelow && !r.hasDividerBetween && !r.hasFloatMiddle && !r.hasPicker && !r.hasBlink && !r.hasBreathe && !r.hasFrame
 }
 
 func formatRule(selectors []string, decls []string) string {

@@ -12,17 +12,18 @@ type Option func(*rule)
 
 // rule contains all accumulated visual properties for an element.
 type rule struct {
-	hasFlow    bool
-	flowType   flowType
-	flowGap    Space
-	flowRatio  SplitRatio
-	flowAspect Aspect
-	flowWidth  ColumnWidth
-	flowSide   Side
-	flowRail   RailWidth
-	flowDetail Size
-	flowMotion Motion
-	flowCols   int
+	hasFlow     bool
+	flowType    flowType
+	flowGap     Space
+	flowRatio   SplitRatio
+	flowAspect  Aspect
+	flowWidth   ColumnWidth
+	flowSide    Side
+	flowRail    RailWidth
+	flowDetail  Size
+	flowMotion  Motion
+	flowCols    int
+	pagesInView int // PagesInView: children of a ScrollRow take 1/n of the strip
 
 	hasDrawer    bool
 	drawerSide   Side
@@ -156,15 +157,17 @@ type rule struct {
 	hasIcon bool
 	icon    IconSize
 
-	fill         bool
-	grow         bool
-	oneLine      bool
-	spanFull     bool
-	pushEnd      bool
-	scroll       bool
-	keepSize     bool
-	edgeToEdge   bool
-	hideOverflow bool
+	fill          bool
+	fillAndGrow   bool
+	grow          bool
+	oneLine       bool
+	spanFull      bool
+	pushEnd       bool
+	scroll        bool
+	keepSize      bool
+	edgeToEdge    bool
+	hideOverflow  bool
+	skipOffscreen bool
 
 	hasScrollGutter bool
 	scrollCue       bool
@@ -178,15 +181,15 @@ type rule struct {
 	hasMotion bool
 	motion    Motion
 
-	hasPivot bool
-	pivot    string
-	hasWave  bool
-	hasPulse bool
-	hasBlink bool
-	hasBreathe bool
-	hasFrame bool
-	frameIndex int
-	frameCount int
+	hasPivot     bool
+	pivot        string
+	hasWave      bool
+	hasPulse     bool
+	hasBlink     bool
+	hasBreathe   bool
+	hasFrame     bool
+	frameIndex   int
+	frameCount   int
 	frameCadence Cadence
 
 	hasRotate bool

@@ -25,7 +25,7 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 	var slideDeckInfos []slideDeckInfo
 
 	var oneLineSel []string
-	var scrollCueSel, fillSel, growSel, pushEndSel, scrollSel, keepSizeSel, edgeToEdgeSel, hideOverflowSel []string
+	var scrollCueSel, fillSel, fillAndGrowSel, growSel, pushEndSel, scrollSel, keepSizeSel, edgeToEdgeSel, hideOverflowSel, skipOffscreenSel []string
 	var iconCapSel []string
 	var dividerStartSel, dividerEndSel, dividerBelowSel, dividerBetweenSel []string
 
@@ -74,6 +74,9 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 		if r.fill {
 			fillSel = append(fillSel, sel)
 		}
+		if r.fillAndGrow {
+			fillAndGrowSel = append(fillAndGrowSel, sel)
+		}
 		if r.grow {
 			growSel = append(growSel, sel)
 		}
@@ -101,6 +104,9 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 		}
 		if r.hideOverflow {
 			hideOverflowSel = append(hideOverflowSel, sel)
+		}
+		if r.skipOffscreen {
+			skipOffscreenSel = append(skipOffscreenSel, sel)
 		}
 		if r.hasDivider {
 			if r.dividerSide == SideStart {
@@ -215,7 +221,7 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 		}
 		emitPrimitive(scrollRowKids, []string{
 			"scroll-snap-align: start;",
-			"flex: 0 0 auto;",
+			"flex: 0 0 var(--page, auto);",
 		})
 	}
 
@@ -280,6 +286,7 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 		"min-height: 0;",
 		"flex-grow: 1;",
 	})
+	emitPrimitive(fillAndGrowSel, fillAndGrowDecls)
 	emitPrimitive(growSel, []string{
 		"flex-grow: 1;",
 		"min-width: 0;",
@@ -320,6 +327,7 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 	emitPrimitive(hideOverflowSel, []string{
 		"overflow: hidden;",
 	})
+	emitPrimitive(skipOffscreenSel, skipOffscreenDecls())
 	emitPrimitive(dividerStartSel, dividerDecls(SideStart))
 	emitPrimitive(dividerEndSel, dividerDecls(SideEnd))
 	emitPrimitive(dividerBelowSel, dividerBelowDecls())

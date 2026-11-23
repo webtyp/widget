@@ -94,7 +94,7 @@ func TestNoInventedValues(t *testing.T) {
 		Part("item18", style.EdgeStrip(style.Parent, style.SideStart)).
 		Part("item19", style.Meter(style.Space1)).
 		Part("item20", style.IconBox(style.IconMd), style.CenterSelf()).
-		Part("item21", style.FixedGrid(7, style.Space2)).
+		Part("item21", style.FixedGrid(7, style.Space2), style.SkipOffscreen()).
 		On(css.Mobile, "item10", style.Stack(style.Space1))
 
 	cssStr := sheet.Stylesheet().String()
@@ -138,6 +138,7 @@ func TestNoInventedValues(t *testing.T) {
 		"--ratio":           true,
 		"--track":           true,
 		"--cols":            true,
+		"--page":            true, // PagesInView: the width of one page of a ScrollRow
 		"--rail":            true,
 		"--max-width":       true,
 		"--floating-top":    true,

@@ -158,7 +158,11 @@ func (r rule) placementDecls(layer widget.Layer) []string {
 	}
 
 	if r.buttonBox {
-		decls = append(decls, "min-height: "+css.ControlHeight.Var()+";")
+		// A button that also asked for ControlBoxCompact is a small button: the compact height (already emitted
+		// above) is the one that holds, never overridden by the full control height.
+		if !r.controlBoxCompact {
+			decls = append(decls, "min-height: "+css.ControlHeight.Var()+";")
+		}
 		decls = append(decls, "padding-inline: "+css.Space3.Var()+";")
 		// The 799px fix: flex-shrink/grow govern the MAIN axis, and a button
 		// inside a Stack is stretched across the CROSS one by the default
