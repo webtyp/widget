@@ -26,6 +26,7 @@ func TestStateAttrMatchesEmittedSelector(t *testing.T) {
 		widget.Busy:     widget.Region,
 		widget.Open:     widget.Disclosure,
 		widget.Current:  widget.Tabs,
+		widget.Receded:  widget.Region,
 	}
 
 	for st, kind := range kindFor {

@@ -45,6 +45,7 @@ const (
 	Current  // active navigation item
 	SpanFull // spans full width across all columns in a grid
 	Hidden   // not shown now: a field whose Field.ShownWhen does not hold
+	Receded  // visually pushed back so another layer or focused sibling stands out
 )
 
 func (s State) String() string {
@@ -67,6 +68,8 @@ func (s State) String() string {
 		return "SpanFull"
 	case Hidden:
 		return "Hidden"
+	case Receded:
+		return "Receded"
 	default:
 		return "Unknown"
 	}
@@ -94,6 +97,8 @@ func (s State) Attr() StateAttr {
 		return StateAttr{key: "data-span-full", value: "true"}
 	case Hidden:
 		return StateAttr{key: "data-hidden", value: "true"}
+	case Receded:
+		return StateAttr{key: "data-receded", value: "true"}
 	default:
 		return StateAttr{}
 	}

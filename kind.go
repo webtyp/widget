@@ -111,7 +111,7 @@ func (k Kind) Layer() Layer {
 // Allows returns whether the given state is meaningful for the Kind.
 func (k Kind) Allows(s State) bool {
 	// Universal set, allowed for every Kind
-	if s == Disabled || s == Locked || s == Busy {
+	if s == Disabled || s == Locked || s == Busy || s == Receded {
 		return true
 	}
 

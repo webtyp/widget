@@ -184,3 +184,11 @@ const (
 	CadenceFast Cadence = iota // 150ms per frame — syllables of speech
 	CadenceSlow                // 400ms per frame — dots of a "thinking" indicator
 )
+
+// RecedeLevel controls how strongly a receded layer or sibling yields visual focus.
+type RecedeLevel uint8
+
+const (
+	Dim     RecedeLevel = iota // translucent (opacity 0.42) — background reference layer or unselected filter siblings
+	DimBlur                    // translucent + subtle blur (1.5px) — exclusive focus on one sibling
+)

@@ -195,6 +195,10 @@ type rule struct {
 	hasRotate bool
 	rotate    Turn
 
+	hasRecede   bool
+	recedeLevel RecedeLevel
+	passThrough bool
+
 	hasBackdrop   bool
 	backdropScope Scope
 	hasVeil       bool

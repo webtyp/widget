@@ -286,3 +286,21 @@ func Pivot(origin string) Option {
 		r.pivot = origin
 	}
 }
+
+// Recede pushes a layer or unselected sibling visually into the background so
+// the active layer or focused sibling stands out. Pair with When(widget.Receded, …)
+// (and PassThrough() when pointer events should reach the layer underneath).
+func Recede(level RecedeLevel) Option {
+	return func(r *rule) {
+		r.hasRecede = true
+		r.recedeLevel = level
+	}
+}
+
+// PassThrough lets pointer events pass through a part to whatever sits underneath it
+// (pointer-events: none) — for visual reference overlays or receded layers.
+func PassThrough() Option {
+	return func(r *rule) {
+		r.passThrough = true
+	}
+}

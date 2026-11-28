@@ -134,6 +134,18 @@ func (r rule) Decls(layer widget.Layer) []string {
 	if r.hasRotate {
 		decls = append(decls, "transform: rotate("+turnValue(r.rotate)+");")
 	}
+	if r.hasRecede {
+		decls = append(decls,
+			"opacity: 0.42;",
+			"transition: opacity "+css.DurationFast.Var()+" "+css.EaseInOut.Var()+", filter "+css.DurationFast.Var()+" "+css.EaseInOut.Var()+";",
+		)
+		if r.recedeLevel == DimBlur {
+			decls = append(decls, "filter: blur(1.5px);")
+		}
+	}
+	if r.passThrough {
+		decls = append(decls, "pointer-events: none;")
+	}
 	if r.hasPivot {
 		decls = append(decls, "transform-box: fill-box;", "transform-origin: "+r.pivot+";")
 	} else if r.hasWave {
