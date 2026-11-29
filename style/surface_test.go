@@ -223,4 +223,3 @@ func TestFieldSurfaceEmitsWhiteBackgroundAndOutlineBorder(t *testing.T) {
 		t.Errorf("Field must emit border using ColorOutline, got:\n%s", s)
 	}
 }
-

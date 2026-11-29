@@ -12,19 +12,19 @@ type Option func(*rule)
 
 // rule contains all accumulated visual properties for an element.
 type rule struct {
-	hasFlow     bool
-	flowType    flowType
-	flowGap     Space
-	flowRatio   SplitRatio
-	flowAspect  Aspect
-	flowWidth   ColumnWidth
-	flowSide    Side
-	flowRail    RailWidth
+	hasFlow          bool
+	flowType         flowType
+	flowGap          Space
+	flowRatio        SplitRatio
+	flowAspect       Aspect
+	flowWidth        ColumnWidth
+	flowSide         Side
+	flowRail         RailWidth
 	flowDetail       Size
 	flowStartPrimary bool
 	flowMotion       Motion
-	flowCols    int
-	pagesInView int // PagesInView: children of a ScrollRow take 1/n of the strip
+	flowCols         int
+	pagesInView      int // PagesInView: children of a ScrollRow take 1/n of the strip
 
 	hasDrawer    bool
 	drawerSide   Side

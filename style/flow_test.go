@@ -94,7 +94,6 @@ func TestSpanFullEmitsGridColumn(t *testing.T) {
 	}
 }
 
-
 // Grid reflows by its CONTAINER's width (auto-fit), never past maxCols: a
 // form in a narrow login card gets one column on any screen, the same form in
 // a wide stage gets two and never three.

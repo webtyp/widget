@@ -21,15 +21,15 @@ type slideDeckInfo struct {
 	motion Motion
 }
 
-// masterDetailInfo describes one MasterDetail() container and the size its
+// twoCardStripInfo describes one TwoCardStrip() container and the size its
 // detail panel claims.
-type masterDetailInfo struct {
+type twoCardStripInfo struct {
 	sel    string
 	detail Size
 }
 
 // emitSidebarGroups, emitSlideDeckGroups, emitAutoRotateGroups and
-// emitMasterDetailGroups write the child/kin rules of the assembled flows that
+// emitTwoCardStripGroups write the child/kin rules of the assembled flows that
 // need per-container geometry. They write into the in-flight @layer primitives
 // buffer, which the shared emitPrimitive closure of emitPrimitives cannot reach
 // from here — each keeps its own formatRule call.
@@ -86,11 +86,11 @@ func emitAutoRotateGroups(sb *fmt.Conv, sels []string) {
 	}
 }
 
-func emitMasterDetailGroups(sb *fmt.Conv, groups []masterDetailInfo) {
+func emitTwoCardStripGroups(sb *fmt.Conv, groups []twoCardStripInfo) {
 	for _, mi := range groups {
-		sb.WriteString(formatRule([]string{mi.sel}, masterDetailStripDecls()))
-		sb.WriteString(formatRule([]string{mi.sel + " > *"}, masterDetailResetDecls()))
-		sb.WriteString(formatRule([]string{mi.sel + " > :nth-child(1)"}, masterDetailDetailDecls(mi.detail)))
-		sb.WriteString(formatRule([]string{mi.sel + " > :nth-child(2)"}, masterDetailMasterDecls()))
+		sb.WriteString(formatRule([]string{mi.sel}, twoCardStripStripDecls()))
+		sb.WriteString(formatRule([]string{mi.sel + " > *"}, twoCardStripResetDecls()))
+		sb.WriteString(formatRule([]string{mi.sel + " > :nth-child(1)"}, twoCardStripDetailDecls(mi.detail)))
+		sb.WriteString(formatRule([]string{mi.sel + " > :nth-child(2)"}, twoCardStripMasterDecls()))
 	}
 }

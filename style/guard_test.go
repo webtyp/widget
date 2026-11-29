@@ -134,13 +134,13 @@ func TestNoInventedValues(t *testing.T) {
 
 	// Layout variables allowed to not exist in tokenMap
 	layoutVariables := map[string]bool{
-		"--gap":             true,
-		"--ratio":           true,
-		"--track":           true,
-		"--cols":            true,
-		"--page":            true, // PagesInView: the width of one page of a ScrollRow
-		"--rail":            true,
-		"--max-width":       true,
+		"--gap":              true,
+		"--ratio":            true,
+		"--track":            true,
+		"--cols":             true,
+		"--page":             true, // PagesInView: the width of one page of a ScrollRow
+		"--rail":             true,
+		"--max-width":        true,
 		"--floating-top":     true,
 		"--floating-bottom":  true,
 		"--meter-fill":       true,

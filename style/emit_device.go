@@ -90,11 +90,11 @@ func (s *Sheet) emitDevices(sb *fmt.Conv) {
 					devWidSB.WriteString(formatRule(
 						[]string{sel + ` > *[` + cur.Key() + `="` + cur.Value() + `"]`},
 						slideDeckCurrentDecls(r.flowMotion)))
-				case flowMasterDetail:
+				case flowTwoCardStrip:
 					if r.flowStartPrimary {
 						devWidSB.WriteString(formatRule([]string{sel}, twoCardPrimaryStripDecls()))
-						devWidSB.WriteString(formatRule([]string{sel + " > *"}, masterDetailResetDecls()))
-						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(1)"}, masterDetailMasterDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > *"}, twoCardStripResetDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(1)"}, twoCardStripMasterDecls()))
 						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(2)"}, []string{
 							"flex: 0 0 " + sizeValue(r.flowDetail) + ";",
 							"min-width: 0;",
@@ -105,10 +105,10 @@ func (s *Sheet) emitDevices(sb *fmt.Conv) {
 							"order: 2;",
 						}))
 					} else {
-						devWidSB.WriteString(formatRule([]string{sel}, masterDetailStripDecls()))
-						devWidSB.WriteString(formatRule([]string{sel + " > *"}, masterDetailResetDecls()))
-						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(1)"}, masterDetailDetailDecls(r.flowDetail)))
-						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(2)"}, masterDetailMasterDecls()))
+						devWidSB.WriteString(formatRule([]string{sel}, twoCardStripStripDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > *"}, twoCardStripResetDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(1)"}, twoCardStripDetailDecls(r.flowDetail)))
+						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(2)"}, twoCardStripMasterDecls()))
 					}
 				case flowSidebar:
 					devWidSB.WriteString(formatRule([]string{sel}, []string{"display: flex;", "flex-wrap: wrap;", "gap: var(--gap);"}))

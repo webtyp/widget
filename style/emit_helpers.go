@@ -33,7 +33,7 @@ func cuePseudo(c widget.Cue) string {
 
 func displayFor(f flowType) string {
 	switch f {
-	case flowStack, flowRow, flowScrollRow, flowMediaBox, flowCover, flowMasterDetail:
+	case flowStack, flowRow, flowScrollRow, flowMediaBox, flowCover, flowTwoCardStrip:
 		return "flex"
 	case flowGrid, flowFillCentered:
 		return "grid"

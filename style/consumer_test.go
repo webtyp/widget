@@ -13,12 +13,12 @@ import (
 	"webtyp.com/widget/style"
 )
 
-type MasterDetail struct{}
+type TwoCardStrip struct{}
 
-func (m *MasterDetail) WidgetName() widget.Name { return widget.Name("masterdetail") }
-func (m *MasterDetail) WidgetKind() widget.Kind { return widget.Grid }
+func (m *TwoCardStrip) WidgetName() widget.Name { return widget.Name("twocardstrip") }
+func (m *TwoCardStrip) WidgetKind() widget.Kind { return widget.Grid }
 
-func (m *MasterDetail) Style() *style.Sheet {
+func (m *TwoCardStrip) Style() *style.Sheet {
 	return style.For(m).
 		Root(style.Grid(3, style.ColumnNarrow, style.Space2), style.As(style.Page), style.Scroll()).
 		Part("master", style.Stack(style.Space1), style.As(style.Panel), style.Pad(style.Space3)).
@@ -27,12 +27,12 @@ func (m *MasterDetail) Style() *style.Sheet {
 		When(widget.Selected, "item", style.As(style.Highlight))
 }
 
-func (m *MasterDetail) RenderCSS() *css.Stylesheet {
+func (m *TwoCardStrip) RenderCSS() *css.Stylesheet {
 	return m.Style().Stylesheet()
 }
 
-func TestConsumerMasterDetail(t *testing.T) {
-	wd := &MasterDetail{}
+func TestConsumerTwoCardStrip(t *testing.T) {
+	wd := &TwoCardStrip{}
 	sheet := wd.Style()
 	ss := sheet.Stylesheet()
 	cssStr := ss.String()
@@ -41,13 +41,13 @@ func TestConsumerMasterDetail(t *testing.T) {
 
 	// 1. All class names in stylesheet exist in the expected set
 	markupClasses := map[string]bool{
-		"masterdetail":         true,
-		"masterdetail__master": true,
-		"masterdetail__detail": true,
-		"masterdetail__item":   true,
+		"twocardstrip":         true,
+		"twocardstrip__master": true,
+		"twocardstrip__detail": true,
+		"twocardstrip__item":   true,
 	}
 
-	classRegex := regexp.MustCompile(`\.masterdetail[a-zA-Z0-9_\-]*`)
+	classRegex := regexp.MustCompile(`\.twocardstrip[a-zA-Z0-9_\-]*`)
 	matches := classRegex.FindAllString(cssStr, -1)
 
 	sheetClasses := make(map[string]bool)

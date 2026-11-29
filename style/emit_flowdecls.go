@@ -40,8 +40,8 @@ func flowSelfDecls(r rule) []string {
 		return []string{"display: flex;", "flex-wrap: wrap;", "gap: var(--gap);"}
 	case flowSlideDeck:
 		return slideDeckStripDecls()
-	case flowMasterDetail:
-		return masterDetailStripDecls()
+	case flowTwoCardStrip:
+		return twoCardStripStripDecls()
 	default:
 		return nil
 	}
@@ -320,11 +320,11 @@ func frameKeyframesCSS(n int) string {
 		"}\n\n"
 }
 
-// masterDetailStripDecls lays the two panels out as a horizontal scroll-snap
+// twoCardStripStripDecls lays the two panels out as a horizontal scroll-snap
 // strip. direction: rtl is load-bearing — it puts the start edge on the right,
 // which is where scroll position 0 already rests, so the master panel is what
 // shows on arrival with no scroll nudge at mount time.
-func masterDetailStripDecls() []string {
+func twoCardStripStripDecls() []string {
 	return []string{
 		"display: flex;",
 		"flex-direction: row;",
@@ -355,12 +355,12 @@ func twoCardPrimaryStripDecls() []string {
 	}
 }
 
-// masterDetailResetDecls clears whatever the wide-screen flow left on the
+// twoCardStripResetDecls clears whatever the wide-screen flow left on the
 // children. Split in particular gives every child a flex-basis of
 // calc((40rem - 100%) * 999), which below 40rem is a six-figure pixel value: any
 // child the two panel rules do not cover — a modal mount point, a portal anchor
 // — keeps it and blows the strip's scroll width apart.
-func masterDetailResetDecls() []string {
+func twoCardStripResetDecls() []string {
 	return []string{
 		"flex: 0 0 auto;",
 		// direction: ltr on EVERY child, not just the two panels. The strip is
@@ -371,12 +371,12 @@ func masterDetailResetDecls() []string {
 	}
 }
 
-// masterDetailDetailDecls sizes the detail panel. It is first in the DOM, the
+// twoCardStripDetailDecls sizes the detail panel. It is first in the DOM, the
 // order a desktop Split wants, and order: 2 moves it beside the master without
 // touching the markup. Its width is a share of the SCROLL CONTAINER, not of the
 // viewport: the host panel is not guaranteed to be viewport-wide, and a vw here
 // overflows the strip by the difference.
-func masterDetailDetailDecls(detail Size) []string {
+func twoCardStripDetailDecls(detail Size) []string {
 	return []string{
 		"direction: ltr;",
 		"flex: 0 0 " + sizeValue(detail) + ";",
@@ -389,7 +389,7 @@ func masterDetailDetailDecls(detail Size) []string {
 	}
 }
 
-func masterDetailMasterDecls() []string {
+func twoCardStripMasterDecls() []string {
 	return []string{
 		"direction: ltr;",
 		"flex: 0 0 100%;",

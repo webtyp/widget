@@ -16,7 +16,7 @@ const (
 	flowMediaBox
 	flowCover
 	flowSidebar
-	flowMasterDetail
+	flowTwoCardStrip
 	flowSlideDeck
 	flowFixedGrid
 	flowAutoRotate
@@ -249,7 +249,7 @@ func AutoRotate() Option {
 func TwoCardStrip(primary Size) Option {
 	return func(r *rule) {
 		r.hasFlow = true
-		r.flowType = flowMasterDetail
+		r.flowType = flowTwoCardStrip
 		r.flowDetail = primary
 	}
 }
@@ -259,7 +259,7 @@ func TwoCardStrip(primary Size) Option {
 func TwoCardStripPrimary(primary Size) Option {
 	return func(r *rule) {
 		r.hasFlow = true
-		r.flowType = flowMasterDetail
+		r.flowType = flowTwoCardStrip
 		r.flowDetail = primary
 		r.flowStartPrimary = true
 	}
@@ -288,4 +288,3 @@ func SpanFull() Option {
 		r.spanFull = true
 	}
 }
-

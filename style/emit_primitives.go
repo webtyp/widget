@@ -8,7 +8,7 @@ import (
 )
 
 // emitPrimitives renders `@layer primitives` — the layout half of the sheet:
-// every flow (Stack/Row/Split/Grid/Sidebar/SlideDeck/MasterDetail/AutoRotate…)
+// every flow (Stack/Row/Split/Grid/Sidebar/SlideDeck/TwoCardStrip/AutoRotate…)
 // and every boolean layout flag (Fill/Grow/Scroll/KeepSize/EdgeToEdge…),
 // grouped so parts that ask for the same thing share one rule. It also emits
 // the AutoRotate @keyframes that follow the layer.
@@ -21,7 +21,7 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 	var coverSels []string
 
 	var sidebarInfos []sidebarInfo
-	var masterDetailInfos []masterDetailInfo
+	var twoCardStripInfos []twoCardStripInfo
 	var slideDeckInfos []slideDeckInfo
 
 	var oneLineSel []string
@@ -67,8 +67,8 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 				slideDeckInfos = append(slideDeckInfos, slideDeckInfo{sel: sel, motion: r.flowMotion})
 			case flowAutoRotate:
 				autoRotateSels = append(autoRotateSels, sel)
-			case flowMasterDetail:
-				masterDetailInfos = append(masterDetailInfos, masterDetailInfo{sel: sel, detail: r.flowDetail})
+			case flowTwoCardStrip:
+				twoCardStripInfos = append(twoCardStripInfos, twoCardStripInfo{sel: sel, detail: r.flowDetail})
 			}
 		}
 		if r.iconCap || r.iconCapCompact {
@@ -284,7 +284,7 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 	emitSidebarGroups(primitivesSB, sidebarInfos)
 	emitSlideDeckGroups(primitivesSB, slideDeckInfos)
 	emitAutoRotateGroups(primitivesSB, autoRotateSels)
-	emitMasterDetailGroups(primitivesSB, masterDetailInfos)
+	emitTwoCardStripGroups(primitivesSB, twoCardStripInfos)
 	emitPrimitive(fillSel, []string{
 		"height: 100%;",
 		"min-height: 0;",
