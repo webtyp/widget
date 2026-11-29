@@ -78,11 +78,19 @@ func (s *Sheet) Stylesheet() *css.Stylesheet {
 }
 
 func (s *Sheet) usesScrollCue() bool {
-	if s.rootRule.scrollCue {
+	needs := func(r rule) bool {
+		return r.scrollCue || (r.hasFlow && r.flowType == flowScrollRow && r.pagesInView == 0)
+	}
+	if needs(s.rootRule) {
 		return true
 	}
 	for _, r := range s.partRules {
-		if r.scrollCue {
+		if needs(r) {
+			return true
+		}
+	}
+	for _, dr := range s.deviceRules {
+		if needs(dr) {
 			return true
 		}
 	}

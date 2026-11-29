@@ -141,9 +141,11 @@ func TestNoInventedValues(t *testing.T) {
 		"--page":            true, // PagesInView: the width of one page of a ScrollRow
 		"--rail":            true,
 		"--max-width":       true,
-		"--floating-top":    true,
-		"--floating-bottom": true,
-		"--meter-fill":      true,
+		"--floating-top":     true,
+		"--floating-bottom":  true,
+		"--meter-fill":       true,
+		"--scroll-cue-start": true,
+		"--scroll-cue-end":   true,
 	}
 	// Every theme pair's plain light/dark half properties (see
 	// css.Token.EnhancedVar, css declareSplit) — a different kind of

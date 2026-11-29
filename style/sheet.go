@@ -20,8 +20,9 @@ type rule struct {
 	flowWidth   ColumnWidth
 	flowSide    Side
 	flowRail    RailWidth
-	flowDetail  Size
-	flowMotion  Motion
+	flowDetail       Size
+	flowStartPrimary bool
+	flowMotion       Motion
 	flowCols    int
 	pagesInView int // PagesInView: children of a ScrollRow take 1/n of the strip
 

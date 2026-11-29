@@ -228,14 +228,35 @@ const (
 // the animation drives. The var() fallbacks are 0px, so where the animation is
 // unsupported the mask is fully opaque.
 func scrollCueDecls() []string {
-	mask := "linear-gradient(to bottom, transparent 0, #000 var(" + scrollCueStart + ", 0px), " +
-		"#000 calc(100% - var(" + scrollCueEnd + ", 0px)), transparent 100%)"
+	mask := "linear-gradient(to bottom, transparent 0, black var(" + scrollCueStart + ", 0px), " +
+		"black calc(100% - var(" + scrollCueEnd + ", 0px)), transparent 100%)"
 	return []string{
 		"-webkit-mask-image: " + mask + ";",
 		"mask-image: " + mask + ";",
 		"animation: tw-scroll-cue linear both;",
 		"animation-timeline: scroll(self);",
 	}
+}
+
+// scrollRowCueDecls applies the same scroll-driven edge fade horizontally on a
+// free-flowing ScrollRow (without PagesInView) so hidden items to the left or
+// right are signalled automatically in pure CSS (UI_CONSISTENCY D26).
+func scrollRowCueDecls() []string {
+	mask := "linear-gradient(to right, transparent 0, black var(" + scrollCueStart + ", 0px), " +
+		"black calc(100% - var(" + scrollCueEnd + ", 0px)), transparent 100%)"
+	return []string{
+		"-webkit-mask-image: " + mask + ";",
+		"mask-image: " + mask + ";",
+		"animation: tw-scroll-cue linear both;",
+		"animation-timeline: scroll(self inline);",
+	}
+}
+
+// scrollRowPeekDecl reserves one space-6 peek on a paged ScrollRow when it
+// holds more than n children (:has(> :nth-child(n+1))), so the next card peeks
+// in from the edge without shrinking single-page strips (UI_CONSISTENCY D26).
+func scrollRowPeekDecl(n int) string {
+	return "--page: calc((100% - " + spaceVar(Space6) + " - " + fmt.Sprint(n-1) + " * var(--gap)) / " + fmt.Sprint(n) + ");"
 }
 
 // scrollCueKeyframesCSS: no fade above at the top, none below at the bottom,
@@ -317,6 +338,23 @@ func masterDetailStripDecls() []string {
 	}
 }
 
+// twoCardPrimaryStripDecls is TwoCardStripPrimary: LTR puts the 1st child
+// (primary card) naturally at scrollLeft = 0 without RTL inversion, so nested
+// LTR horizontal scrollers (e.g. floor strips) chain cleanly to the 2nd card.
+func twoCardPrimaryStripDecls() []string {
+	return []string{
+		"display: flex;",
+		"flex-direction: row;",
+		"flex-wrap: nowrap;",
+		"direction: ltr;",
+		"gap: 0;",
+		"overflow-x: auto;",
+		"overflow-y: hidden;",
+		"scroll-snap-type: x mandatory;",
+		"scroll-behavior: smooth;",
+	}
+}
+
 // masterDetailResetDecls clears whatever the wide-screen flow left on the
 // children. Split in particular gives every child a flex-basis of
 // calc((40rem - 100%) * 999), which below 40rem is a six-figure pixel value: any
@@ -342,6 +380,10 @@ func masterDetailDetailDecls(detail Size) []string {
 	return []string{
 		"direction: ltr;",
 		"flex: 0 0 " + sizeValue(detail) + ";",
+		"min-width: 0;",
+		"max-width: " + sizeValue(detail) + ";",
+		"box-sizing: border-box;",
+		"overflow: hidden;",
 		"scroll-snap-align: end;",
 		"order: 2;",
 	}
@@ -351,6 +393,10 @@ func masterDetailMasterDecls() []string {
 	return []string{
 		"direction: ltr;",
 		"flex: 0 0 100%;",
+		"min-width: 0;",
+		"max-width: 100%;",
+		"box-sizing: border-box;",
+		"overflow: hidden;",
 		"scroll-snap-align: start;",
 		"order: 1;",
 	}

@@ -70,6 +70,14 @@ func (s *Sheet) emitDevices(sb *fmt.Conv) {
 				case flowScrollRow:
 					devWidSB.WriteString(formatRule([]string{sel}, []string{"display: flex;", "gap: var(--gap);", "overflow-x: auto;", "scroll-snap-type: x mandatory;", "scroll-behavior: smooth;"}))
 					devWidSB.WriteString(formatRule([]string{sel + " > *"}, []string{"scroll-snap-align: start;", "flex: 0 0 var(--page, auto);"}))
+					if r.pagesInView > 0 {
+						devWidSB.WriteString(formatRule(
+							[]string{fmt.Sprintf("%s:has(> :nth-child(%d))", sel, r.pagesInView+1)},
+							[]string{scrollRowPeekDecl(r.pagesInView)},
+						))
+					} else {
+						devWidSB.WriteString(formatRule([]string{sel}, scrollRowCueDecls()))
+					}
 				case flowMediaBox:
 					devWidSB.WriteString(formatRule([]string{sel}, []string{"aspect-ratio: var(--ratio);", "overflow: hidden;", "display: flex;", "justify-content: center;", "align-items: center;"}))
 					devWidSB.WriteString(formatRule([]string{sel + " > img", sel + " > video"}, []string{"width: 100%;", "height: 100%;", "object-fit: cover;"}))
@@ -83,10 +91,25 @@ func (s *Sheet) emitDevices(sb *fmt.Conv) {
 						[]string{sel + ` > *[` + cur.Key() + `="` + cur.Value() + `"]`},
 						slideDeckCurrentDecls(r.flowMotion)))
 				case flowMasterDetail:
-					devWidSB.WriteString(formatRule([]string{sel}, masterDetailStripDecls()))
-					devWidSB.WriteString(formatRule([]string{sel + " > *"}, masterDetailResetDecls()))
-					devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(1)"}, masterDetailDetailDecls(r.flowDetail)))
-					devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(2)"}, masterDetailMasterDecls()))
+					if r.flowStartPrimary {
+						devWidSB.WriteString(formatRule([]string{sel}, twoCardPrimaryStripDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > *"}, masterDetailResetDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(1)"}, masterDetailMasterDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(2)"}, []string{
+							"flex: 0 0 " + sizeValue(r.flowDetail) + ";",
+							"min-width: 0;",
+							"max-width: " + sizeValue(r.flowDetail) + ";",
+							"box-sizing: border-box;",
+							"overflow: hidden;",
+							"scroll-snap-align: start;",
+							"order: 2;",
+						}))
+					} else {
+						devWidSB.WriteString(formatRule([]string{sel}, masterDetailStripDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > *"}, masterDetailResetDecls()))
+						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(1)"}, masterDetailDetailDecls(r.flowDetail)))
+						devWidSB.WriteString(formatRule([]string{sel + " > :nth-child(2)"}, masterDetailMasterDecls()))
+					}
 				case flowSidebar:
 					devWidSB.WriteString(formatRule([]string{sel}, []string{"display: flex;", "flex-wrap: wrap;", "gap: var(--gap);"}))
 					devWidSB.WriteString(formatRule([]string{sidebarRailSel(sel, r.flowSide)}, []string{"flex-basis: var(--rail);", "flex-grow: 1;"}))

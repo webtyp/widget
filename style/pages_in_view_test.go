@@ -27,9 +27,18 @@ func TestPagesInView_ChildrenSplitTheStrip(t *testing.T) {
 	if !strings.Contains(s, "flex: 0 0 var(--page, auto);") {
 		t.Errorf("children must take --page (auto without it), got:\n%s", s)
 	}
+	if !strings.Contains(s, ":has(> :nth-child(3))") || !strings.Contains(s, "--page: calc((100% - var(--space-6,1.5rem) - 1 * var(--gap)) / 2);") {
+		t.Errorf("paged ScrollRow(2) must reserve a peek when >2 children exist, got:\n%s", s)
+	}
+	if !strings.Contains(s, ":has(> :nth-child(2))") || !strings.Contains(s, "--page: calc((100% - var(--space-6,1.5rem) - 0 * var(--gap)) / 1);") {
+		t.Errorf("paged ScrollRow(1) on mobile must reserve a peek when >1 child exists, got:\n%s", s)
+	}
 
 	plain := style.For(w).Part("strip", style.ScrollRow(style.Space4)).Stylesheet().String()
 	if strings.Contains(plain, "--page:") {
 		t.Errorf("a ScrollRow without PagesInView declares no --page, got:\n%s", plain)
+	}
+	if !strings.Contains(plain, "animation-timeline: scroll(self inline);") || !strings.Contains(plain, "@keyframes tw-scroll-cue") {
+		t.Errorf("a ScrollRow without PagesInView must emit horizontal scroll-cue edge fade, got:\n%s", plain)
 	}
 }

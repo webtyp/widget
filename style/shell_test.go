@@ -270,14 +270,14 @@ func TestDeviceRuleKeepsItsPrimitives(t *testing.T) {
 	}
 }
 
-func TestMasterDetailRestsOnTheMaster(t *testing.T) {
-	// The master has to be what shows on arrival, and it has to get there
+func TestTwoCardStripRestsOnTheSecondaryCard(t *testing.T) {
+	// The secondary card has to be what shows on arrival, and it has to get there
 	// without a scroll nudge: the component contract has no mount hook. RTL puts
 	// the strip's start edge on the right, which is where scroll position 0
-	// already is, and order:1 sends the master — second in the DOM — there.
+	// already is, and order:1 sends the secondary card — second in the DOM — there.
 	w := testWidget{name: "cv", kind: widget.Region}
 	s := style.For(w).
-		On(css.Mobile, "", style.MasterDetail(style.Most)).
+		On(css.Mobile, "", style.TwoCardStrip(style.Most)).
 		Stylesheet().String()
 
 	for _, want := range []string{
@@ -296,7 +296,7 @@ func TestMasterDetailRestsOnTheMaster(t *testing.T) {
 		".cv > *",
 	} {
 		if !strings.Contains(s, want) {
-			t.Errorf("expected MasterDetail to emit %q, got:\n%s", want, s)
+			t.Errorf("expected TwoCardStrip to emit %q, got:\n%s", want, s)
 		}
 	}
 	if !strings.Contains(s, "@media") {

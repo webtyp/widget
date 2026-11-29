@@ -26,8 +26,6 @@ func TestFieldAnatomy(t *testing.T) {
 		{PartRadioGroup, wantRoot + "__radio-group"},
 		{PartRadioOption, wantRoot + "__radio-option"},
 		{PartRadioNative, wantRoot + "__radio-native"},
-		{PartRadioUnchecked, wantRoot + "__radio-unchecked"},
-		{PartRadioChecked, wantRoot + "__radio-checked"},
 		{PartCheckOption, wantRoot + "__check-option"},
 		{PartCheckNative, wantRoot + "__check-native"},
 		{PartCheckUnchecked, wantRoot + "__check-unchecked"},

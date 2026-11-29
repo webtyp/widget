@@ -29,8 +29,6 @@ const (
 	PartRadioGroup     = Part("radio-group")
 	PartRadioOption    = Part("radio-option")
 	PartRadioNative    = Part("radio-native")
-	PartRadioUnchecked = Part("radio-unchecked")
-	PartRadioChecked   = Part("radio-checked")
 	PartCheckOption    = Part("check-option")
 	PartCheckNative    = Part("check-native")
 	PartCheckUnchecked = Part("check-unchecked")

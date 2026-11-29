@@ -17,7 +17,7 @@ import (
 // `animation: none` reduced-motion rule, and only this pass knows which parts
 // used the flow.
 func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSels []string) {
-	var stackSel, rowSel, splitSel, gridSel, fixedGridSel, centerSel, fillCenteredSel, scrollRowSel, mediaBoxSel []string
+	var stackSel, rowSel, splitSel, gridSel, fixedGridSel, centerSel, fillCenteredSel, scrollRowSel, scrollRowFreeSel, mediaBoxSel []string
 	var coverSels []string
 
 	var sidebarInfos []sidebarInfo
@@ -54,6 +54,9 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 				fillCenteredSel = append(fillCenteredSel, sel)
 			case flowScrollRow:
 				scrollRowSel = append(scrollRowSel, sel)
+				if r.pagesInView == 0 {
+					scrollRowFreeSel = append(scrollRowFreeSel, sel)
+				}
 			case flowMediaBox:
 				mediaBoxSel = append(mediaBoxSel, sel)
 			case flowCover:
@@ -224,6 +227,7 @@ func (s *Sheet) emitPrimitives(sb *fmt.Conv, parts []widget.Part) (autoRotateSel
 			"flex: 0 0 var(--page, auto);",
 		})
 	}
+	emitPrimitive(scrollRowFreeSel, scrollRowCueDecls())
 
 	emitPrimitive(mediaBoxSel, []string{
 		"aspect-ratio: var(--ratio);",
