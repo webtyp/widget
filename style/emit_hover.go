@@ -7,6 +7,7 @@ import (
 
 	"webtyp.com/css"
 	"webtyp.com/fmt"
+	"webtyp.com/widget"
 )
 
 // emitHover renders the fine-pointer half of `@layer states`:
@@ -84,5 +85,56 @@ func (s *Sheet) emitHover(sb *fmt.Conv, hoverCues []cueEmission) {
 		sb.WriteString("}\n")
 		sb.WriteString("}\n\n")
 		hoverSB.PutConv()
+	}
+
+	s.emitExpandOnHover(sb)
+}
+
+func (s *Sheet) emitExpandOnHover(sb *fmt.Conv) {
+	layer := s.widget.WidgetKind().Layer()
+	name := s.widget.WidgetName()
+
+	// Part-level ExpandOnHover rules (unscoped by device).
+	var partExpand []widget.Part
+	for p, r := range s.partRules {
+		if r.hasExpandOnHover {
+			partExpand = append(partExpand, p)
+		}
+	}
+	sort.Slice(partExpand, func(i, j int) bool { return partExpand[i] < partExpand[j] })
+	if len(partExpand) > 0 {
+		sb.WriteString("@media " + css.FinePointer.Query() + " {\n")
+		sb.WriteString("@layer states {\n")
+		for _, p := range partExpand {
+			r := s.partRules[p]
+			sb.WriteString(formatRule([]string{selectorOf(name, p)}, expandRestDecls(r, layer)))
+			sb.WriteString(formatRule([]string{expandHoverSelector(name, r.expandContainer, p)}, expandHoverDecls(r)))
+		}
+		sb.WriteString("}\n")
+		sb.WriteString("}\n\n")
+	}
+
+	// Device-scoped ExpandOnHover rules: emitted under `<device> and (hover: hover)`
+	// so mobile drawers never pick up desktop rail clamping under mouse emulation.
+	for _, d := range []css.Device{css.Mobile, css.Tablet, css.Desktop} {
+		var devExpand []widget.Part
+		for dk, dr := range s.deviceRules {
+			if dk.device == d && dr.hasExpandOnHover {
+				devExpand = append(devExpand, dk.part)
+			}
+		}
+		sort.Slice(devExpand, func(i, j int) bool { return devExpand[i] < devExpand[j] })
+		if len(devExpand) == 0 {
+			continue
+		}
+		sb.WriteString("@media " + d.Query() + " and " + css.FinePointer.Query() + " {\n")
+		sb.WriteString("@layer states {\n")
+		for _, p := range devExpand {
+			r := s.deviceRules[deviceKey{device: d, part: p}]
+			sb.WriteString(formatRule([]string{selectorOf(name, p)}, expandRestDecls(r, layer)))
+			sb.WriteString(formatRule([]string{expandHoverSelector(name, r.expandContainer, p)}, expandHoverDecls(r)))
+		}
+		sb.WriteString("}\n")
+		sb.WriteString("}\n\n")
 	}
 }

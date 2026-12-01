@@ -27,6 +27,7 @@ const (
 	Inactive
 	AccentOutline
 	Inverse
+	PrimaryInset
 )
 
 func (s Surface) String() string {
@@ -69,6 +70,8 @@ func (s Surface) String() string {
 		return "AccentOutline"
 	case Inverse:
 		return "Inverse"
+	case PrimaryInset:
+		return "PrimaryInset"
 	default:
 		return "Unknown"
 	}
@@ -137,6 +140,15 @@ func (s Surface) resolve() triplet {
 		return triplet{
 			bg: css.ColorPrimary.EnhancedVar(), text: css.ColorOnPrimary.EnhancedVar(),
 			bgStatic: css.ColorPrimary.LightValue(), textStatic: css.ColorOnPrimary.LightValue(),
+		}
+	// PrimaryInset is a recessed band inside a Primary surface (such as an open
+	// submenu inside a Primary navigation rail): a translucent dark veil lets
+	// the parent Primary fill or gradient shine through slightly deeper while
+	// keeping ColorOnPrimary (white) icons and labels crisp on any brand theme.
+	case PrimaryInset:
+		return triplet{
+			bg: "color-mix(in oklab, black 18%, transparent)", text: css.ColorOnPrimary.EnhancedVar(),
+			bgStatic: "rgba(0, 0, 0, 0.18)", textStatic: css.ColorOnPrimary.LightValue(),
 		}
 	case Secondary:
 		return triplet{

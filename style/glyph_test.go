@@ -24,3 +24,13 @@ func TestGlyph_MutedSurfacesPaintMutedText(t *testing.T) {
 		}
 	}
 }
+
+func TestGlyph_AccentInversePaintsOnPrimary(t *testing.T) {
+	for _, s := range []style.Surface{style.AccentInverse, style.AccentHover} {
+		w := testWidget{name: "g", kind: widget.Region}
+		got := style.For(w).Part("icon", style.Glyph(s)).Stylesheet().String()
+		if !strings.Contains(got, "color: "+css.ColorOnPrimary.EnhancedVar()+";") {
+			t.Errorf("Glyph(%v): want on-primary ink colour, got:\n%s", s, got)
+		}
+	}
+}

@@ -263,6 +263,8 @@ func glyphColor(s Surface) css.Token {
 	switch s {
 	case Subtle, Inactive:
 		return css.ColorMuted
+	case AccentInverse, AccentHover:
+		return css.ColorOnPrimary
 	}
 	return familyBase(s)
 }

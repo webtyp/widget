@@ -35,6 +35,13 @@ type rule struct {
 	appBarState  widget.State
 	appBarMotion Motion
 
+	hasExpandOnHover bool
+	expandContainer  widget.Part
+	expandSide       Side
+	expandCollapsed  RailWidth
+	expandExpanded   ColumnWidth
+	expandMotion     Motion
+
 	hasEdgeStrip   bool
 	edgeStripScope Scope
 	edgeStripSide  Side

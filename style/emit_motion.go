@@ -108,10 +108,32 @@ func (s *Sheet) emitReducedMotion(sb *fmt.Conv, parts []widget.Part, autoRotateS
 		addAppBarMotionSel(dr, k.part)
 	}
 
+	addExpandMotionSel := func(r rule, part widget.Part) {
+		if !r.hasExpandOnHover || r.expandMotion == MotionNone {
+			return
+		}
+		motionSel = append(motionSel,
+			selectorOf(s.widget.WidgetName(), part),
+			expandHoverSelector(s.widget.WidgetName(), r.expandContainer, part),
+		)
+	}
+	for _, p := range parts {
+		addExpandMotionSel(s.partRules[p], p)
+	}
+	for k, dr := range s.deviceRules {
+		addExpandMotionSel(dr, k.part)
+	}
+
 	if len(motionSel) > 0 {
 		sort.Strings(motionSel)
+		dedup := motionSel[:0]
+		for _, sel := range motionSel {
+			if len(dedup) == 0 || dedup[len(dedup)-1] != sel {
+				dedup = append(dedup, sel)
+			}
+		}
 		sb.WriteString("@media (prefers-reduced-motion: reduce) {\n")
-		sb.WriteString(formatRule(motionSel, []string{"transition: none;"}))
+		sb.WriteString(formatRule(dedup, []string{"transition: none;"}))
 		sb.WriteString("}\n")
 	}
 

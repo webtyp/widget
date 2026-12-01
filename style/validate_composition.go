@@ -205,6 +205,23 @@ func (s *Sheet) validateComposition(errs []error) []error {
 	for k := range s.cueWithinHover {
 		checkCueWithin("CueWithinHover", k)
 	}
+	checkExpand := func(p widget.Part, r rule) {
+		if !r.hasExpandOnHover {
+			return
+		}
+		if _, ok := s.partRules[r.expandContainer]; !ok && r.expandContainer != "" {
+			errs = append(errs, fmt.Errf("sheet %s: ExpandOnHover container %q is not a declared part", string(s.widget.WidgetName()), string(r.expandContainer)))
+		}
+		if r.expandContainer == p {
+			errs = append(errs, fmt.Errf("sheet %s: ExpandOnHover container and part are both %q", string(s.widget.WidgetName()), string(p)))
+		}
+	}
+	for p, r := range s.partRules {
+		checkExpand(p, r)
+	}
+	for dk, dr := range s.deviceRules {
+		checkExpand(dk.part, dr)
+	}
 	// A :has()-spanned rule styles nothing unless both ends exist somewhere in
 	// the sheet (a part styled ONLY on one device — the mobile hamburger — is
 	// still a real part), and both being the same means Cue()/When() was meant.
