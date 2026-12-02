@@ -41,7 +41,7 @@ func expandRestDecls(r rule, layer widget.Layer) []string {
 		"position: absolute;",
 		"inset-block: 0;",
 		edge,
-		"z-index: " + layerVar(layer) + ";",
+		stackingFor(r, layer),
 		"width: max-content;",
 		"min-width: " + w + ";",
 		"max-width: " + w + ";",

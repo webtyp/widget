@@ -101,13 +101,16 @@ Universal set, allowed for every `Kind`: `Disabled`, `Locked`, `Busy`.
 `LayerModal`→`--z-modal`, `LayerToast`→`--z-toast`,
 `LayerTooltip`→`--z-tooltip`.
 
-**Two stacking levels, one rule.** An out-of-flow element either claims the
+**Three stacking levels, one rule.** The screen's fixed structure — the
+`ExpandOnHover` rail — sits on `--z-chrome` (50): above the content, below every
+overlay, so a `Flyout` of the same `Kind` (the user menu) opens over it instead
+of tying with it and losing on DOM order. Any other out-of-flow element either claims the
 overlay level its `Kind` owns (`Flyout`, `Drawer`, `Backdrop(Viewport)`,
 `Docked(Viewport)` → `z-index:var(<Kind layer>)`) or — when it stays inside its
 own box (`OnEdge`, `Backdrop(Parent)`, `Docked(Parent)`) — declares the local
 level `z-index:1`: enough to order it against unpositioned siblings (Safari
 otherwise paints a sibling form control over the legend), never a claim on a
-layer it does not own. `stackingFor` is the only source of a `z-index` value.
+layer it does not own. `stackingFor` (`emit_helpers.go`) is the only source of a `z-index` value; `TestZIndexOnlyInStackingHelpers` fails on any other file that writes one.
 
 ---
 

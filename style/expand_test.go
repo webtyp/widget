@@ -71,3 +71,54 @@ func TestExpandOnHover_ValidateUndeclaredContainer(t *testing.T) {
 		t.Errorf("unexpected validation error: %v", errs[0])
 	}
 }
+
+// The rail is the screen's fixed structure; a Flyout of the same Kind is
+// something that opens over it. Both used to ride var(--z-dropdown) and tie,
+// so DOM order decided — and the rail, later in the HTML, covered the user
+// menu's panel. The rail must sit on the chrome level, below every overlay.
+func TestExpandOnHover_RailBelowFlyoutOfSameKind(t *testing.T) {
+	w := testWidget{name: "pd", kind: widget.Menu}
+	s := style.For(w).
+		Part("menu", style.Anchor()).
+		Part("drawer-panel", style.Stack(style.Space1)).
+		Part("account", style.Anchor()).
+		Part("account-panel", style.Flyout(style.SideEnd)).
+		On(css.Desktop, widget.Part("drawer-panel"),
+			style.ExpandOnHover(widget.Part("menu"), style.SideEnd, style.RailNarrow, style.ColumnMedium, style.MotionBase),
+		).
+		Stylesheet().String()
+
+	rail := ruleBody(t, s, ".pd__drawer-panel {")
+	if !strings.Contains(rail, "z-index: var(--z-chrome") {
+		t.Errorf("rail must sit on --z-chrome, got:\n%s", rail)
+	}
+	flyout := ruleBody(t, s, ".pd__account-panel {")
+	if !strings.Contains(flyout, "z-index: var(--z-dropdown") {
+		t.Errorf("flyout must sit on --z-dropdown, got:\n%s", flyout)
+	}
+}
+
+// ruleBody returns the declarations of the LAST rule opened by head that
+// carries a z-index (the device and hover blocks repeat selectors).
+func ruleBody(t *testing.T, sheet, head string) string {
+	t.Helper()
+	found := ""
+	for rest := sheet; ; {
+		i := strings.Index(rest, head)
+		if i < 0 {
+			break
+		}
+		body := rest[i:]
+		if j := strings.Index(body, "}"); j >= 0 {
+			body = body[:j]
+		}
+		if strings.Contains(body, "z-index") {
+			found = body
+		}
+		rest = rest[i+len(head):]
+	}
+	if found == "" {
+		t.Fatalf("no rule %q with a z-index in:\n%s", head, sheet)
+	}
+	return found
+}

@@ -207,7 +207,7 @@ func (r rule) placementDecls(layer widget.Layer) []string {
 		// one a Backdrop(Parent) sits at — so DOM order decides, and content
 		// declared after the backdrop wins without outranking a real overlay.
 		decls = append(decls, "position: relative;")
-		decls = append(decls, "z-index: 1;")
+		decls = append(decls, foregroundStacking)
 	}
 
 	if r.hasDocked {

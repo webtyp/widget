@@ -118,7 +118,7 @@ func TestNoInventedValues(t *testing.T) {
 		css.ShadowSm, css.ShadowMd, css.ShadowLg,
 		css.DurationFast, css.DurationBase, css.DurationSlow,
 		css.EaseInOut,
-		css.ZBase, css.ZDropdown, css.ZSticky, css.ZModal, css.ZToast, css.ZTooltip,
+		css.ZBase, css.ZChrome, css.ZDropdown, css.ZSticky, css.ZModal, css.ZToast, css.ZTooltip,
 		css.BpSm, css.BpMd, css.BpLg, css.BpXl,
 		css.MaxWReadable,
 		css.ColumnNarrow, css.ColumnMedium, css.ColumnWide,

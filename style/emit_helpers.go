@@ -80,7 +80,7 @@ func layerVar(l widget.Layer) string {
 // the DOM order and the engine's compositor happen to do" — the silent
 // failure of the OnEdge-under-the-input bug, where Safari composites a UA
 // form control over an auto-z-index sibling that every other engine painted
-// on top. Two declared levels exist:
+// on top. Three declared levels exist:
 //
 //   - local (1): chrome that rides on its own widget's content — OnEdge, and
 //     Parent-scoped Docked/Backdrop/EdgeStrip. Deliberately NOT the overlay
@@ -89,6 +89,8 @@ func layerVar(l widget.Layer) string {
 //     under it. The same applies to a Parent backdrop: on the overlay layer
 //     a dialog's click-catcher outranked its own panel, and the blur it
 //     carried blurred the very thing it was meant to isolate.
+//   - chrome (var(--z-chrome)): the screen's fixed structure — the
+//     ExpandOnHover rail. Above the content, below every overlay.
 //   - overlay (var(--z-dropdown) and up, via Kind.Layer()): real overlays —
 //     Flyout, Drawer, Backdrop(Viewport), Docked(Viewport),
 //     EdgeStrip(Viewport).
@@ -96,8 +98,17 @@ func layerVar(l widget.Layer) string {
 // Returns "" only when nothing in the rule is out of flow; the emitter then
 // emits nothing, and Validate() flags an out-of-flow rule whose level came
 // back unresolvable.
+// foregroundStacking lifts in-flow content over a local Backdrop: the local
+// level (1), so DOM order decides among equals and no overlay is outranked.
+const foregroundStacking = "z-index: 1;"
+
 func stackingFor(r rule, layer widget.Layer) string {
 	switch {
+	case r.hasExpandOnHover:
+		// A rail is the screen's fixed structure, not an overlay: on the
+		// overlay layer it tied with any Flyout of the same Kind and, later in
+		// the HTML, covered the user menu's panel.
+		return "z-index: " + css.ZChrome.Var() + ";"
 	case r.hasOnEdge:
 		return "z-index: 1;"
 	case r.hasDocked && r.dockedScope == Parent:
