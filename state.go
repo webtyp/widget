@@ -44,8 +44,9 @@ const (
 	Open     // deployed / expanded
 	Current  // active navigation item
 	SpanFull // spans full width across all columns in a grid
-	Hidden   // not shown now: a field whose Field.ShownWhen does not hold
-	Receded  // visually pushed back so another layer or focused sibling stands out
+	Hidden          // not shown now: a field whose Field.ShownWhen does not hold
+	Receded         // visually pushed back so another layer or focused sibling stands out
+	RecentlyChanged // modified outside this person's form save (another session or AI assistant, D14)
 )
 
 func (s State) String() string {
@@ -70,6 +71,8 @@ func (s State) String() string {
 		return "Hidden"
 	case Receded:
 		return "Receded"
+	case RecentlyChanged:
+		return "RecentlyChanged"
 	default:
 		return "Unknown"
 	}
@@ -99,6 +102,8 @@ func (s State) Attr() StateAttr {
 		return StateAttr{key: "data-hidden", value: "true"}
 	case Receded:
 		return StateAttr{key: "data-receded", value: "true"}
+	case RecentlyChanged:
+		return StateAttr{key: "data-recently-changed", value: "true"}
 	default:
 		return StateAttr{}
 	}
