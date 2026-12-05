@@ -1,12 +1,5 @@
 module webtyp.com/widget
 
-go 1.25.2
+go 1.27.4
 
 require webtyp.com/fmt v1.0.2
-
-require webtyp.com/css v0.4.37
-
-require (
-	webtyp.com/color v0.1.2 // indirect
-	webtyp.com/font v0.0.5 // indirect
-)

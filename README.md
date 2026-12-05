@@ -1,52 +1,46 @@
 # `webtyp/widget`
 <img src="docs/img/badges.svg">
 
-Visual component contracts, states, layout, and styling for the `webtyp` suite.
+## Why This Exists
 
-## Usage
+The signature of a visual component: its name, its parts, its states and its kind. It reaches the browser, so the markup and the stylesheet derive their classes from the same constants and can never disagree.
+
+- **Without it:** each component writes `class="rangeslider__track"` by hand, and a rename breaks the look silently.
+- **With it:** `NameRangeSlider.Class(PartTrack)` is the class in the markup and in the stylesheet, checked by the compiler.
+
+The stylesheet itself is written with [`webtyp/widgetstyle`](https://github.com/webtyp/widgetstyle), a separate repository of build-time code: this one depends only on [`webtyp/fmt`](https://github.com/webtyp/fmt).
+
+## Before You Start
+
+- A widget declares `WidgetName()` and `WidgetKind()`; the [kind](kind.go) decides its ARIA role, its stacking layer and the states it may take.
+- States are set with `dom` (typed state writer), never with a hand-written attribute.
+
+## Step-by-Step Guide
 
 ```go
-package main
+package rangeslider
 
 import (
-	"webtyp.com/fmt"
 	"webtyp.com/widget"
-	"webtyp.com/widget/style"
 )
 
-type MasterDetail struct{}
+const NameRangeSlider = widget.Name("rangeslider")
+const PartTrack = widget.Part("track")
 
-func (m *MasterDetail) WidgetName() widget.Name { return widget.Name("masterdetail") }
-func (m *MasterDetail) WidgetKind() widget.Kind { return widget.Grid }
+var clsRoot, clsTrack = NameRangeSlider.Root(), NameRangeSlider.Class(PartTrack)
 
-func (m *MasterDetail) Style() *style.Sheet {
-	return style.For(m).
-		Root(style.Grid(3, style.ColumnNarrow, style.Space2), style.As(style.Page), style.Scroll()).
-		Part("master", style.Stack(style.Space1), style.As(style.Panel), style.Pad(style.Space3)).
-		Part("detail", style.Stack(style.Space2), style.As(style.Panel), style.Pad(style.Space3)).
-		Part("item",   style.Row(style.Space1),   style.As(style.Subtle), style.Interactive(style.Subtle)).
-		When(widget.Selected, "item", style.As(style.Highlight))
-}
+type RangeSlider struct{}
 
-func main() {
-	m := &MasterDetail{}
-	fmt.Println(m.Style().Stylesheet().String())
-}
+func (c *RangeSlider) WidgetName() widget.Name { return NameRangeSlider }
+func (c *RangeSlider) WidgetKind() widget.Kind { return widget.Region }
 ```
 
-## Recipes
+1. Name and parts: [widget.go](widget.go). 2. Kinds and their allowed states: [kind.go](kind.go), [state.go](state.go). 3. Capabilities a widget may implement (`Selectable`, `Dismissible`…): [capability.go](capability.go).
 
-- `Heading()` — the one section title inside content; the screen title is the platform header's.
-- `Paint(s)`, `Ink(s)`, `Line(s)`, `Dashed()` — an SVG drawing coloured from the theme: `Paint` fills a shape with the surface's background and strokes it with its border, `Ink` fills text with its text colour, `Line` strokes with no fill, `Dashed` dashes that stroke. A drawing never carries its own `<style>` (`Glyph(s)` stays the brand tint for an icon).
-- `Typeface()` — the theme font on a root with no body to inherit it from (a standalone SVG).
+## Documentation Map
 
-## Documentation
-
-- [AGENTS.md](AGENTS.md) — constraints for anyone (human or agent) changing this library: the WASM boundary, zero escape, never invent a value, and the SSR contract every style builder must satisfy.
-- [GUIDE.md](GUIDE.md) — task-oriented decision guide and standard scales.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — package boundaries (WASM / non-WASM), anatomy and state contracts, and CSS emission guarantees.
-- [docs/SPECS.md](docs/SPECS.md) — exact public surface, scale-to-token mappings, emission tables, and validation conditions.
-- [docs/DESIGN.md](docs/DESIGN.md) — the reasoning behind each decision and the alternatives rejected.
-- [docs/TRADEOFFS.md](docs/TRADEOFFS.md) — what the architecture buys, what it costs, and the limitations it accepts.
-- [docs/MIGRATION.md](docs/MIGRATION.md) — moving a consumer to the closed API; includes the v0.5.0 mapping for the one typed state writer (`dom.BindState`).
-- [docs/diagrams/BOUNDARIES.md](docs/diagrams/BOUNDARIES.md) — how `css`, `widget` and `ssr` divide the problem, and the WASM boundary.
+| Document | What it holds |
+|---|---|
+| [AGENTS.md](AGENTS.md) | constraints for anyone changing this library |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | anatomy, state contract, why kind is load-bearing |
+| [docs/SPECS.md](docs/SPECS.md) | class derivation, state attributes, kind → role, layer and states |

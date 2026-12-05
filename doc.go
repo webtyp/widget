@@ -1,4 +1,4 @@
 // Package widget defines visual component contracts, states, and layout.
 //
-// It travels inside the WASM binary, so it carries zero style logic and zero emission.
+// It reaches the browser, so it carries zero style logic and zero emission: the stylesheet is webtyp.com/widgetstyle.
 package widget
