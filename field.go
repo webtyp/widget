@@ -53,4 +53,11 @@ const (
 	PartPhone  = Part("phone")
 	PartPrefix = Part("prefix")
 	PartNumber = Part("number")
+	// PartFileZone is a file field (input.FileKind): the area a person drops files on or clicks to choose them,
+	// one control (WCAG 2.2 2.5.7). PartFileNative is the <input type=file> inside it, visually hidden but
+	// focusable; PartFileList holds one PartFileRow per chosen file with its name and how its upload went.
+	PartFileZone   = Part("file-zone")
+	PartFileNative = Part("file-native")
+	PartFileList   = Part("file-list")
+	PartFileRow    = Part("file-row")
 )
