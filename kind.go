@@ -117,7 +117,9 @@ func (k Kind) Allows(s State) bool {
 
 	switch k {
 	case Region:
-		return s == SpanFull
+		// Current: one region of a page is the one being worked on (the section of a document open in its editor).
+		// Hidden: a region its page leaves out for now (a draft section nobody is editing).
+		return s == SpanFull || s == Current || s == Hidden
 	case Listbox, Tabs:
 		return s == Selected || s == Current
 	case Grid:

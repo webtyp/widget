@@ -53,6 +53,12 @@ const (
 	PartPhone  = Part("phone")
 	PartPrefix = Part("prefix")
 	PartNumber = Part("number")
+	// PartColor is the row that holds a colour field: PartSwatch, the label that shows the colour and opens the
+	// browser's palette (PartColorNative, the <input type=color>, visually hidden but focusable), and the box with
+	// its code (it also carries PartInput).
+	PartColor       = Part("color")
+	PartSwatch      = Part("swatch")
+	PartColorNative = Part("color-native")
 	// PartFileZone is a file field (input.FileKind): the box a person drops files on, holding its tiles. PartFilePicker
 	// is its «File» tile, a label around PartFileNative (the <input type=file>, visually hidden but focusable): one
 	// click chooses files (WCAG 2.2 2.5.7); PartFilePickerIcon is the clip on it. PartFileHint says files can be
